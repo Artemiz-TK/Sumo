@@ -33,7 +33,6 @@ public class BallController : MonoBehaviour
 
     private void OnEnable()
     {
-        // Busca as ações somente uma vez, no Enable
         if (m_PlayerInput != null && m_PlayerInput.actions != null)
         {
             m_MoveAction = m_PlayerInput.actions.FindAction("Move");
@@ -62,7 +61,7 @@ public class BallController : MonoBehaviour
             m_PushAction.started -= OnPushStarted;
     }
 
-    public void Initialize(BallData data, int playerId)
+    public void Initialize(BallData data, int playerId, Color ballColor)
     {
         if (data == null)
         {
@@ -89,7 +88,7 @@ public class BallController : MonoBehaviour
 
         if (TryGetComponent(out Renderer renderer))
         {
-            renderer.material.color = playerId == 1 ? data.player1Color : data.player2Color;
+            renderer.material.color = ballColor;
         }
 
         lastPushTime = -data.forceCooldownTime;

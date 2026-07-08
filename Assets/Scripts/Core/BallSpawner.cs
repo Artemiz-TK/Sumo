@@ -21,14 +21,12 @@ public class BallSpawner : MonoBehaviour
         BallController p1 = Instantiate(m_Player1Prefab, m_Player1Spawn.position, Quaternion.identity);
         BallController p2 = Instantiate(m_Player2Prefab, m_Player2Spawn.position, Quaternion.identity);
 
-        p1.Initialize(GameManager.Singleton.Player1Data, 1);
-        p2.Initialize(GameManager.Singleton.Player2Data, 2);
+        p1.Initialize(GameManager.Singleton.Player1Data, 1, GameManager.Singleton.Player1Color);
+        p2.Initialize(GameManager.Singleton.Player2Data, 2, GameManager.Singleton.Player2Color);
 
-        // Atribui oponentes
         p1.opponent = p2;
         p2.opponent = p1;
 
-        // Associa as câmeras
         if (m_CameraManager != null)
         {
             m_CameraManager.AssignPlayer(p1.transform, 1);

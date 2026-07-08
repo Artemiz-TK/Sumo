@@ -19,47 +19,45 @@ public class SelectManager : MonoBehaviour
 
     private Coroutine m_StartGameplayCoroutine;
 
-    public void SelectPlayer1(int index)
+    private BallData m_Player1Ball;
+    private bool m_Player1UseFirstColor;
+    private BallData m_Player2Ball;
+    private bool m_Player2UseFirstColor;
+
+    public BallData[] Balls => m_Balls;
+
+    public void SelectPlayer1(BallData ball, bool useFirstColor)
     {
-        m_PlayerIdOne = index;
-        m_Player1Choice = m_Balls[index];
+        m_Player1Ball = ball;
+        m_Player1UseFirstColor = useFirstColor;
     }
 
-    public void SelectPlayer2(int index)
+    public void SelectPlayer2(BallData ball, bool useFirstColor)
     {
-        m_PlayerIdTwo = index;
-        m_Player2Choice = m_Balls[index];
+        m_Player2Ball = ball;
+        m_Player2UseFirstColor = useFirstColor;
     }
 
     public void ConfirmPlayer1()
     {
         m_P1Ready = true;
         TryStart();
-        GameManager.Singleton?.SetPlayerIdOne(m_PlayerIdOne);
     }
 
     public void ConfirmPlayer2()
     {
         m_P2Ready = true;
         TryStart();
-        GameManager.Singleton?.SetPlayerIdTwo(m_PlayerIdTwo);
     }
 
-    public void Press()
+    public void TryStart()
     {
-        Debug.Log("Pressed");
-    }
+        if (!m_P1Ready || !m_P2Ready) return;
 
-    private void TryStart()
-    {
-        if (!m_P1Ready || !m_P2Ready)
-            return;
-
-        GameManager.Singleton.SetPlayers(m_Player1Choice, m_Player2Choice);
+        GameManager.Singleton.SetPlayers(m_Player1Ball, m_Player1UseFirstColor, m_Player2Ball, m_Player2UseFirstColor);
 
         if (m_StartGameplayCoroutine != null)
             StopCoroutine(m_StartGameplayCoroutine);
-
         m_StartGameplayCoroutine = StartCoroutine(StartGameplayRoutine());
     }
 

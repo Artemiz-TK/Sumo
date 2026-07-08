@@ -21,6 +21,9 @@ public class GameManager : MonoBehaviour
     public int playerIdOne { get; private set; }
     public int playerIdTwo { get; private set; }
 
+    public Color Player1Color { get; private set; }
+    public Color Player2Color { get; private set; }
+
     public int P1Wins => m_P1Wins;
     public int P2Wins => m_P2Wins;
 
@@ -55,12 +58,13 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void SetPlayers(
-        BallData p1,
-        BallData p2)
+    public void SetPlayers(BallData p1, bool p1UsePrimary, BallData p2, bool p2UsePrimary)
     {
         Player1Data = p1;
         Player2Data = p2;
+
+        Player1Color = p1UsePrimary ? p1.player1Color : p1.player2Color;
+        Player2Color = p2UsePrimary ? p2.player1Color : p2.player2Color;
 
         m_P1Wins = 0;
         m_P2Wins = 0;
