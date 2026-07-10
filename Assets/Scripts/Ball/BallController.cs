@@ -101,16 +101,14 @@ public class BallController : MonoBehaviour
 
         float speedModifier = Mathf.Max(0.3f, 1f - m_CollectedCoins * 0.05f);
         float speed = BallData.initialVelocity * speedModifier;
-        Vector3 move = new Vector3(m_MovementInput.x, 0, m_MovementInput.y);
+        Vector3 move = new(m_MovementInput.x, 0, m_MovementInput.y);
 
         if (move != Vector3.zero)
         {
-            // Se o jogador está comandando movimento, assuma o controle total da velocidade
             Vector3 targetVelocity = move * speed;
-            targetVelocity.y = m_Rigidbody.linearVelocity.y; // mantém qualquer velocidade vertical existente
-            m_Rigidbody.linearVelocity = targetVelocity;
+            targetVelocity.y = m_Rigidbody.linearVelocity.y;
+            m_Rigidbody.AddForce(targetVelocity * 2.5f);
         }
-        // Se não houver input, deixe a física agir (impulso + drag vão parar o jogador naturalmente)
     }
 
     private void OnMovePerformed(InputAction.CallbackContext ctx)
@@ -142,8 +140,21 @@ public class BallController : MonoBehaviour
         float coinMultiplier = 1f + m_CollectedCoins * 0.1f;
         float force = BallData.basePushForce * forceMultiplier * coinMultiplier;
 
+        opponent.m_Rigidbody.linearVelocity = Vector3.zero;
         opponent.m_Rigidbody.AddForce(direction * force, ForceMode.Impulse);
         lastPushTime = Time.time;
+    }
+
+    /// <summary>
+    /// Retorna o progresso do cooldown (0 a 1). 1 = pronto para usar.
+    /// </summary>
+    public float GetCooldownProgress()
+    {
+        if (BallData == null)
+            return 1f;
+
+        float elapsed = Time.time - lastPushTime;
+        return Mathf.Clamp01(elapsed / BallData.forceCooldownTime);
     }
 
     private void OnTriggerEnter(Collider other)

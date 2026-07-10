@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94b6949266ee0744a980be1128cc50cc, type: 3}
   m_Name: BallData4
   m_EditorClassIdentifier: Assembly-CSharp::BallData
-  ballName: Ball 2
+  ballName: Ball 4
   initialVelocity: 4
-  basePushForce: 4
+  basePushForce: 25
   baseMass: 1
   visualScale: 1
-  forceCooldownTime: 2
+  forceCooldownTime: 3
   player1Color: {r: 0.1, g: 0.1, b: 0.1, a: 1}
   player2Color: {r: 0.8274511, g: 0.8274511, b: 0.8274511, a: 1}

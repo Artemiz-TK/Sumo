@@ -110,7 +110,7 @@ public class BallSelectionUI : MonoBehaviour
 
     private void UpdateConfirmButtonState()
     {
-        m_ConfirmButton.interactable = (m_P1SelectedIndex != -1 && m_P2SelectedIndex != -1);
+        m_ConfirmButton.interactable = m_P1SelectedIndex != -1 && m_P2SelectedIndex != -1;
     }
 
     private void HighlightSelection(List<Button> buttons, int selectedIndex)

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BallData
   ballName: Ball 2
   initialVelocity: 4
-  basePushForce: 4
+  basePushForce: 25
   baseMass: 1
   visualScale: 1
-  forceCooldownTime: 2
+  forceCooldownTime: 3
   player1Color: {r: 0, g: 1, b: 0, a: 1}
   player2Color: {r: 0, g: 0, b: 1, a: 1}

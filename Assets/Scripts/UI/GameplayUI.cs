@@ -6,12 +6,14 @@ public class GameplayUI : MonoBehaviour
     [Header("Players")]
     [SerializeField] private TMP_Text m_CoinsP1;
     [SerializeField] private TMP_Text m_WinsP1;
+    [SerializeField] private TMP_Text m_CooldownTextP1;
 
     [SerializeField] private TMP_Text m_CoinsP2;
     [SerializeField] private TMP_Text m_WinsP2;
+    [SerializeField] private TMP_Text m_CooldownTextP2;
 
-    private BallController player1;
-    private BallController player2;
+    private BallController m_Player1;
+    private BallController m_Player2;
 
     private void Start()
     {
@@ -29,6 +31,11 @@ public class GameplayUI : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        UpdateCooldownUI();
+    }
+
     private void OnDestroy()
     {
         MatchEvents.OnScoreChanged -= UpdateScore;
@@ -40,8 +47,8 @@ public class GameplayUI : MonoBehaviour
         BallController[] balls = FindObjectsByType<BallController>(FindObjectsSortMode.None);
         foreach (var ball in balls)
         {
-            if (ball.PlayerId == 1) player1 = ball;
-            else player2 = ball;
+            if (ball.PlayerId == 1) m_Player1 = ball;
+            else m_Player2 = ball;
         }
     }
 
@@ -57,5 +64,32 @@ public class GameplayUI : MonoBehaviour
             m_CoinsP1.text = $"Ball {playerId} Coins: {coins}";
         else
             m_CoinsP2.text = $"Ball {playerId} Coins: {coins}";
+    }
+
+    private void UpdateCooldownUI()
+    {
+        if (m_Player1 != null)
+            UpdatePlayerCooldown(m_Player1, m_CooldownTextP1);
+
+        if (m_Player2 != null)
+            UpdatePlayerCooldown(m_Player2, m_CooldownTextP2);
+    }
+
+    private void UpdatePlayerCooldown(BallController player, TMP_Text text)
+    {
+        if (text == null)
+            return;
+
+        float progress = player.GetCooldownProgress();
+
+        if (progress >= 1f)
+        {
+            text.text = "Ready";
+        }
+        else
+        {
+            float remaining = (1f - progress) * player.BallData.forceCooldownTime;
+            text.text = remaining.ToString("F1") + "s";
+        }
     }
 }
